@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRIZON ERP v6.0 | SISTEMA INTEGRADO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="win-bg">
+
+<div id="login-screen" class="full-overlay">
+    <div class="window login-box">
+        <div class="title-bar"><div class="title-bar-text">AUTENTICAÇÃO DE ACESSO</div></div>
+        <div class="window-body">
+            <center><h1 class="logo-text">TRIZON<span>SYSTEM</span></h1></center>
+            <div class="field-row-stacked">
+                <label>USUÁRIO:</label>
+                <input type="text" id="log-user" class="input-win" autofocus>
+            </div>
+            <div class="field-row-stacked">
+                <label>SENHA:</label>
+                <input type="password" id="log-pass" class="input-win">
+            </div>
+            <button class="win-btn btn-green full bold" style="height:50px; margin-top:10px" onclick="App.login()">ACESSAR SISTEMA</button>
+        </div>
+    </div>
+</div>
+
+<div id="main-app" style="display:none; flex-direction: column; height: 100vh;">
+    <header class="sys-header">
+        <div class="header-info">
+            <b>TRIZON v6.0</b> | <span id="user-display">---</span> 
+            <span id="user-level-badge" class="badge">---</span>
+        </div>
+        <div class="header-stats">
+            <div id="comissao-box" class="comissao-display">MINHA COMISSÃO: R$ 0,00</div>
+            <div id="clock" class="clock-display">00:00:00</div>
+        </div>
+    </header>
+
+    <nav class="sys-menu">
+        <div class="menu-section access-admin access-funcionario">
+            <button class="menu-btn" onclick="Nav.to('pedido')">📝 LANÇAR PEDIDO</button>
+            <button class="menu-btn" onclick="Nav.to('os')">👨‍💻 O.S. PROGRAMAÇÃO</button>
+        </div>
+
+        <div class="menu-section access-admin access-estoque">
+            <button class="menu-btn" onclick="Nav.to('despacho')">🚚 ORDEM DE DESPACHO</button>
+        </div>
+
+        <div class="menu-section access-admin access-estoque access-funcionario">
+            <button class="menu-btn" onclick="Nav.to('estoque')">📦 ESTOQUE GERAL</button>
+        </div>
+
+        <div class="menu-section access-admin">
+            <button class="menu-btn highlight" onclick="Nav.to('faturamento')">💰 FATURAMENTO</button>
+            <button class="menu-btn highlight" onclick="Nav.to('dashboard')">📊 DASHBOARD</button>
+            <button class="menu-btn highlight" onclick="Nav.to('usuarios')">👥 GESTÃO DE LOGINS</button>
+        </div>
+
+        <button class="win-btn btn-red" onclick="location.reload()" style="margin-left:auto">LOGOUT / SAIR</button>
+    </nav>
+
+    <main id="workspace">
+        <div class="window full-win">
+            <div class="title-bar">
+                <div class="title-bar-text" id="view-title">WORKSPACE</div>
+            </div>
+            <div id="view-content" class="window-body workspace-body">
+                </div>
+        </div>
+    </main>
+</div>
+
+<div id="modal-sys" class="modal-overlay" style="display:none">
+    <div class="window modal-window">
+        <div class="title-bar">
+            <div class="title-bar-text" id="modal-title">DETALHES</div>
+            <div class="title-bar-controls">
+                <button onclick="UI.closeModal()">X</button>
+            </div>
+        </div>
+        <div class="window-body" id="modal-body"></div>
+        <div class="window-footer" id="modal-footer"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
